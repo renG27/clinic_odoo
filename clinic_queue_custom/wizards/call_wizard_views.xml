@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_call_wizard_form" model="ir.ui.view">
+    <field name="name">clinic.queue.call.wizard.form</field>
+    <field name="model">clinic.queue.call.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Call Patient">
+        <group>
+          <field name="queue_id" readonly="1"/>
+          <field name="room_id" required="1"/>
+          <field name="override_doctor"/>
+          <field name="doctor_id" attrs="{'readonly':[('override_doctor','=',False)]}"/>
+          <field name="note" placeholder="Optional audit note"/>
+        </group>
+        <footer>
+          <button string="Call" type="object" name="action_call" class="btn-primary"/>
+          <button string="Cancel" special="cancel" class="btn-secondary"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_call_wizard" model="ir.actions.act_window">
+    <field name="name">Call Patient</field>
+    <field name="res_model">clinic.queue.call.wizard</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+    <field name="context">{'default_queue_id': active_id}</field>
+  </record>
+</odoo>

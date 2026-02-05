@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="portal_queue_page" name="My Queue" page="True">
+    <t t-call="website.layout">
+      <div class="container my-5">
+        <h2 class="mb-1">Queue</h2>
+        <div class="text-muted mb-4">Take a daily queue number and check-in when you arrive.</div>
+
+        <t t-if="not selected_patient">
+          <div class="alert alert-warning">Please select a patient first.</div>
+          <a class="btn btn-primary" href="/my/patients">Go to Patient Selector</a>
+        </t>
+
+        <t t-if="selected_patient">
+          <div class="card mb-3">
+            <div class="card-body">
+              <div class="text-muted">Selected patient</div>
+              <div class="h5 mb-0"><t t-esc="selected_patient.full_name"/> <span class="text-muted small">(<t t-esc="selected_patient.age_label"/>)</span></div>
+            </div>
+          </div>
+
+          <t t-if="queue">
+            <div class="card mb-3">
+              <div class="card-body">
+                <div class="text-muted">Your number today</div>
+                <div style="font-size:48px;font-weight:900;"><t t-esc="queue.queue_number"/></div>
+                <div class="text-muted">Status: <t t-esc="queue.status"/></div>
+
+                <t t-if="queue.status == 'registered'">
+                  <form method="post" t-att-action="'/my/queue/%s/checkin' % queue.id" class="mt-3">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <button class="btn btn-primary" type="submit">I Arrived (Check-in)</button>
+                  </form>
+                </t>
+              </div>
+            </div>
+          </t>
+
+          <t t-if="not queue">
+            <div class="card">
+              <div class="card-header">Take Queue Number</div>
+              <div class="card-body">
+                <form method="post" action="/my/queue/take">
+                  <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                  <div class="row g-2 align-items-end">
+                    <div class="col-md-6">
+                      <label class="form-label">Clinic</label>
+                      <select class="form-select" name="clinic_id" required="required">
+                        <t t-foreach="clinics" t-as="c">
+                          <option t-att-value="c.id"><t t-esc="c.name"/></option>
+                        </t>
+                      </select>
+                    </div>
+                    <div class="col-md-3 d-grid">
+                      <button class="btn btn-primary" type="submit">Take Number</button>
+                    </div>
+                  </div>
+                </form>
+                <div class="text-muted small mt-2">Queue is daily and only available when the clinic is open.</div>
+              </div>
+            </div>
+          </t>
+        </t>
+      </div>
+    </t>
+  </template>
+</odoo>

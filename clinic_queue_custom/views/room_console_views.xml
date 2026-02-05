@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_room_console_search" model="ir.ui.view">
+    <field name="name">clinic.room.console.search</field>
+    <field name="model">clinic.room</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="clinic_id"/>
+        <field name="room_code"/>
+        <filter name="available" string="Available" domain="[('status','=','available')]"/>
+        <filter name="occupied" string="Occupied" domain="[('status','=','occupied')]"/>
+        <group expand="0" string="Group By">
+          <filter name="group_clinic" string="Clinic" context="{'group_by':'clinic_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+  <record id="view_room_console_tree" model="ir.ui.view">
+    <field name="name">clinic.room.console.tree</field>
+    <field name="model">clinic.room</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="clinic_id"/>
+        <field name="room_code"/>
+        <field name="status"/>
+        <field name="active_queue_id"/>
+        <field name="default_doctor_id"/>
+      </tree>
+    </field>
+  </record>
+
+  <record id="view_room_console_kanban" model="ir.ui.view">
+    <field name="name">clinic.room.console.kanban</field>
+    <field name="model">clinic.room</field>
+    <field name="arch" type="xml">
+      <kanban class="o_kanban_small_column">
+        <field name="clinic_id"/>
+        <field name="room_code"/>
+        <field name="status"/>
+        <field name="active_queue_id"/>
+        <field name="active_queue_number"/>
+        <field name="active_queue_status"/>
+        <field name="default_doctor_id"/>
+        <field name="next_ready_queue_id"/>
+        <field name="next_arrived_queue_id"/>
+        <templates>
+          <t t-name="kanban-box">
+            <div class="o_kanban_record o_room_tile">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <div class="o_room_code">Room <t t-esc="record.room_code.value"/></div>
+                  <div class="text-muted small"><t t-esc="record.clinic_id.value"/></div>
+                </div>
+                <span class="o_queue_badge"><t t-esc="record.status.value"/></span>
+              </div>
+
+              <div class="mt-3">
+                <div class="text-muted small">Now Serving</div>
+                <div class="o_now_serving">
+                  <t t-if="record.active_queue_number.raw_value">
+                    <t t-esc="record.active_queue_number.value"/>
+                  </t>
+                  <t t-else="">-</t>
+                </div>
+                <t t-if="record.active_queue_status.value">
+                  <div class="o_active_meta">Status: <strong><t t-esc="record.active_queue_status.value"/></strong></div>
+                </t>
+              </div>
+
+              <div class="mt-2 text-muted small">
+                <div><strong>Next (Ready):</strong> <t t-esc="record.next_ready_queue_id.value or '-'"/></div>
+                <div><strong>Next (Arrived):</strong> <t t-esc="record.next_arrived_queue_id.value or '-'"/></div>
+              </div>
+
+              <div class="mt-3 o_room_actions d-flex gap-2 flex-wrap">
+                <!-- Empty room actions -->
+                <t t-if="not record.active_queue_id.value">
+                  <a type="object" name="action_room_call_next_default" class="btn btn-sm btn-primary">Call Next</a>
+                  <a type="object" name="action_room_call_next" class="btn btn-sm btn-outline-secondary">Call…</a>
+                </t>
+
+                <!-- Active room actions -->
+                <t t-if="record.active_queue_id.value">
+                  <a t-if="record.active_queue_status.raw_value == 'called'" type="object" name="action_room_in_room_active" class="btn btn-sm btn-primary">In Room</a>
+                  <a t-if="record.active_queue_status.raw_value == 'in_room'" type="object" name="action_room_done_active" class="btn btn-sm btn-primary">Done</a>
+
+                  <a type="object" name="action_room_hold_active_quick" class="btn btn-sm btn-outline-warning">Hold</a>
+                  <a type="object" name="action_room_hold_active" class="btn btn-sm btn-outline-secondary">Hold…</a>
+
+                  <a type="object" name="action_room_skip_active" class="btn btn-sm btn-outline-danger">Skip</a>
+                  <a type="object" name="action_room_cancel_active" class="btn btn-sm btn-outline-danger">Cancel</a>
+                </t>
+
+                <a type="open" class="btn btn-sm btn-outline-secondary">Open</a>
+              </div>
+
+              <div class="mt-2 text-muted small">
+                Default Doctor: <t t-esc="record.default_doctor_id.value or '-'"/>
+              </div>
+            </div>
+          </t>
+        </templates>
+      </kanban>
+    </field>
+  </record>
+</odoo>

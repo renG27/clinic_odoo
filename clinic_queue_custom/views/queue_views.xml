@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="view_queue_search" model="ir.ui.view">
+    <field name="name">clinic.queue.search</field>
+    <field name="model">clinic.queue</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="clinic_id"/>
+        <field name="date"/>
+        <field name="status"/>
+        <filter name="today" string="Today" domain="[('date','=',context_today())]"/>
+        <filter name="active" string="Active" domain="[('status','not in',('done','skipped','canceled'))]"/>
+        <group expand="0" string="Group By">
+          <filter string="Clinic" context="{'group_by':'clinic_id'}"/>
+          <filter string="Status" context="{'group_by':'status'}"/>
+          <filter string="Room" context="{'group_by':'room_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+  <record id="view_queue_tree" model="ir.ui.view">
+    <field name="name">clinic.queue.tree</field>
+    <field name="model">clinic.queue</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="date"/>
+        <field name="queue_number"/>
+        <field name="clinic_id"/>
+        <field name="patient_id"/>
+        <field name="status"/>
+        <field name="room_id"/>
+        <field name="doctor_id"/>
+      </tree>
+    </field>
+  </record>
+
+  <record id="view_queue_kanban" model="ir.ui.view">
+    <field name="name">clinic.queue.kanban</field>
+    <field name="model">clinic.queue</field>
+    <field name="arch" type="xml">
+      <kanban default_group_by="status" class="o_kanban_small_column">
+        <field name="queue_number"/>
+        <field name="clinic_id"/>
+        <field name="patient_id"/>
+        <field name="status"/>
+        <field name="room_id"/>
+        <field name="doctor_id"/>
+        <field name="date"/>
+        <templates>
+          <t t-name="kanban-box">
+            <div class="o_kanban_record o_queue_card">
+              <div class="d-flex justify-content-between">
+                <div>
+                  <div class="o_queue_big"><t t-esc="record.queue_number.value"/></div>
+                  <div class="o_queue_muted small"><t t-esc="record.patient_id.value"/></div>
+                </div>
+                <span class="o_queue_badge"><t t-esc="record.status.value"/></span>
+              </div>
+              <div class="mt-2 small o_queue_muted">
+                <div><strong>Room:</strong> <t t-esc="record.room_id.value or '-'"/></div>
+                <div><strong>Doctor:</strong> <t t-esc="record.doctor_id.value or '-'"/></div>
+              </div>
+              <div class="mt-2 d-flex gap-2 flex-wrap">
+                <a type="open" class="btn btn-sm btn-outline-secondary">Open</a>
+                <a t-if="record.status.raw_value in ['arrived','ready']" type="action" class="btn btn-sm btn-primary"
+                   name="%(clinic_queue_custom.action_call_wizard)d">Call</a>
+                <a t-if="record.status.raw_value in ['called','in_room']" type="action" class="btn btn-sm btn-outline-warning"
+                   name="%(clinic_queue_custom.action_hold_wizard)d">Hold</a>
+              </div>
+            </div>
+          </t>
+        </templates>
+      </kanban>
+    </field>
+  </record>
+
+  <record id="view_queue_form" model="ir.ui.view">
+    <field name="name">clinic.queue.form</field>
+    <field name="model">clinic.queue</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <button name="action_check_in" type="object" string="Check-in" class="btn-primary"
+                  attrs="{'invisible':[('status','!=','registered')]}"/>
+          <button name="action_mark_ready" type="object" string="Mark Ready" class="btn-secondary"
+                  attrs="{'invisible':[('status','!=','arrived')]}"/>
+          <button name="%(clinic_queue_custom.action_call_wizard)d" type="action" string="Call" class="btn-primary"
+                  attrs="{'invisible':[('status','not in',('arrived','ready'))]}"/>
+          <button name="action_in_room" type="object" string="In Room" class="btn-secondary"
+                  attrs="{'invisible':[('status','!=','called')]}"/>
+          <button name="action_done" type="object" string="Done" class="btn-primary"
+                  attrs="{'invisible':[('status','!=','in_room')]}"/>
+          <button name="%(clinic_queue_custom.action_hold_wizard)d" type="action" string="Hold" class="btn-secondary"
+                  attrs="{'invisible':[('status','not in',('called','in_room'))]}"/>
+          <button name="%(clinic_queue_custom.action_skip_cancel_wizard)d" type="action" string="Skip/Cancel" class="btn-secondary"
+                  attrs="{'invisible':[('status','in',('done','skipped','canceled'))]}"/>
+          <field name="status" widget="statusbar" statusbar_visible="registered,arrived,ready,called,in_room,done,on_hold,skipped,canceled"/>
+        </header>
+        <sheet>
+          <div class="oe_title">
+            <h1>Queue #<field name="queue_number"/></h1>
+          </div>
+          <group>
+            <field name="clinic_id"/>
+            <field name="date"/>
+            <field name="display_number" readonly="1"/>
+          </group>
+          <group>
+            <field name="patient_id"/>
+            <field name="room_id"/>
+            <field name="doctor_id"/>
+          </group>
+          <group>
+            <field name="audit_note" placeholder="Last action note"/>
+          </group>
+          <notebook>
+            <page string="Timestamps">
+              <group>
+                <field name="registered_time" readonly="1"/>
+                <field name="arrived_time" readonly="1"/>
+                <field name="called_time" readonly="1"/>
+                <field name="in_room_time" readonly="1"/>
+                <field name="done_time" readonly="1"/>
+              </group>
+            </page>
+          </notebook>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+</odoo>

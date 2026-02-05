@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_queue_operator,clinic.queue operator,model_clinic_queue,clinic_queue_custom.group_queue_operator,1,1,1,0
+access_queue_admin,clinic.queue admin,model_clinic_queue,clinic_core_custom.group_clinic_admin,1,1,1,1
+access_queue_event_admin,clinic.queue.event admin,model_clinic_queue_event,clinic_core_custom.group_clinic_admin,1,0,0,0
+access_call_wizard,call wizard,model_clinic_queue_call_wizard,clinic_core_custom.group_clinic_admin,1,1,1,0
+access_hold_wizard,hold wizard,model_clinic_queue_hold_wizard,clinic_core_custom.group_clinic_admin,1,1,1,0
+access_skip_cancel_wizard,skip cancel wizard,model_clinic_queue_skip_cancel_wizard,clinic_core_custom.group_clinic_admin,1,1,1,0

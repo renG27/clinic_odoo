@@ -1,0 +1,24 @@
+/* Operator-grade stage 2: console-first */
+.o_queue_badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+}
+.o_room_tile {
+  border-radius: 22px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  padding: 14px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+.o_room_tile .o_room_code { font-size: 20px; font-weight: 900; }
+.o_room_tile .o_now_serving { font-size: 52px; font-weight: 950; line-height: 1; }
+.o_room_tile .o_active_meta { margin-top: 6px; color: #6b7280; font-size: 12px; }
+.o_room_actions .btn { border-radius: 14px; padding-left: 12px; padding-right: 12px; }
+.o_room_actions .btn.btn-primary { font-weight: 700; }
+.o_room_actions .btn.btn-outline-warning { font-weight: 700; }
+.o_room_actions .btn.btn-outline-secondary { font-weight: 600; }
+.o_room_actions .btn.btn-outline-danger { font-weight: 700; }

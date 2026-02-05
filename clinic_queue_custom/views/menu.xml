@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <menuitem id="clinic_queue_menu_root" name="Queue Ops" parent="clinic_core_custom.clinic_root_menu" sequence="15"
+            groups="clinic_core_custom.group_clinic_admin,clinic_core_custom.group_platform_admin"/>
+
+  <record id="action_clinic_queue" model="ir.actions.act_window">
+    <field name="name">Queues</field>
+    <field name="res_model">clinic.queue</field>
+    <field name="view_mode">kanban,tree,form</field>
+    <field name="context">{'search_default_today': 1, 'search_default_active': 1}</field>
+  </record>
+
+  <record id="action_room_console" model="ir.actions.act_window">
+    <field name="name">Room Console</field>
+    <field name="res_model">clinic.room</field>
+    <field name="view_mode">kanban,tree,form</field>
+    <field name="domain">[('status','!=','disabled')]</field>
+    <field name="context">{'search_default_group_clinic': 1}</field>
+  </record>
+
+  <menuitem id="clinic_queue_menu_room_console" name="Room Console" parent="clinic_queue_menu_root" action="action_room_console" sequence="5"/>
+  <menuitem id="clinic_queue_menu_queues" name="Queues" parent="clinic_queue_menu_root" action="action_clinic_queue" sequence="10"/>
+</odoo>

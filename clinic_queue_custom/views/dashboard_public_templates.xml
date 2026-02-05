@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <template id="public_dashboard_selector" name="Clinic Dashboard Selector" page="True">
+    <t t-call="website.layout">
+      <div class="container my-5">
+        <div class="text-center mb-4">
+          <h2 class="mb-1"><t t-esc="clinic.brand_name or clinic.name"/></h2>
+          <div class="text-muted">Select a room dashboard</div>
+        </div>
+        <div class="row g-3">
+          <t t-foreach="rooms" t-as="r">
+            <div class="col-md-4">
+              <a class="card text-decoration-none" t-att-href="'/clinic/%s/room/%s/dashboard' % (clinic.id, r.id)">
+                <div class="card-body">
+                  <div class="h5 mb-1">Room <t t-esc="r.room_code"/></div>
+                  <div class="text-muted small">Open dashboard</div>
+                </div>
+              </a>
+            </div>
+          </t>
+        </div>
+      </div>
+    </t>
+  </template>
+
+  <template id="public_dashboard_page" name="Clinic Public Dashboard" page="True">
+    <t t-call="website.layout">
+      <div class="container my-5 o_clinic_public_dashboard" t-att-data-clinic-id="clinic.id" t-att-data-room-id="room.id">
+        <div class="text-center mb-4">
+          <h2 class="mb-1"><t t-esc="clinic.brand_name or clinic.name"/></h2>
+          <div class="text-muted">Public Queue Screen • Room <strong><t t-esc="room.room_code"/></strong></div>
+        </div>
+
+        <div class="card mb-4">
+          <div class="card-body text-center">
+            <div class="text-muted mb-2">Now Serving</div>
+            <div style="font-size:72px;font-weight:900;" data-role="active-number">-</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">Next 3</div>
+          <div class="card-body">
+            <ol class="mb-0" data-role="next-list"></ol>
+            <div class="text-muted small mt-3">Privacy: queue numbers only (no patient names).</div>
+          </div>
+        </div>
+      </div>
+    </t>
+  </template>
+</odoo>
